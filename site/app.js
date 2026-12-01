@@ -378,7 +378,7 @@
     // 보관 중인 물건이 적어 최근 이관 물건까지 함께 보여 주는 중이면, 그 이유를 맨 위에 한 줄로
     if (state.quiet && state.mode === 'map' && state.tab !== 'station' && state.showTransferred) {
       desc = `<span class="quiet">지금 공원 안내센터에 보관 중인 물건은 <b>${state.quiet.active}건</b>입니다. ` +
-        `<b>회색 핀</b>은 1개월 보관 뒤 <b>경찰서로 넘어간</b> 물건이에요. 눌러서 찾는 법을 보거나 ` +
+        `<b>회색 핀</b>은 <b>경찰서로 넘어간</b> 물건이에요(공원은 한 달에 한 번쯤 모아서 넘겨, 습득 며칠 만에 넘어가기도 해요). 눌러서 찾는 법을 보거나 ` +
         `<a href="#" data-act="find">내 물건 찾기</a>로 한 번에 확인하세요.</span>` + desc;
     }
     // 데이터 기준일: 공원 공고가 언제까지 반영됐는지 늘 보여 준다(실시간이 아니라는 점을 분명히)
@@ -753,7 +753,7 @@
         : '<p class="hint2">조건에 맞는, 지금 보관 중인 물건은 없습니다.</p>')}
       ${sec('🚓', '경찰서로 넘어갔을 수 있어요', moved.length, moved.length
         ? `<ul class="list in-dlg">${moved.map(row).join('')}</ul>
-          <div class="box">공원은 습득물을 1개월 보관한 뒤 송파경찰서로 넘깁니다${tr && tr.moved ? `(이 무렵 물건은 ${fmtDate(tr.moved, true)} 이관)` : ''}.<br>
+          <div class="box">공원은 습득물을 한 달에 한 번쯤 모아서(길게는 1개월 보관) 송파경찰서로 넘깁니다${tr && tr.moved ? `(이 무렵 물건은 ${fmtDate(tr.moved, true)} 이관)` : ''}.<br>
           <a href="${POLICE_SEARCH_URL}" target="_blank" rel="noopener">경찰민원24 습득물 검색</a>에서 찾거나 경찰민원콜센터 <a href="tel:182">182</a>에 문의하세요.</div>`
         : '<p class="hint2">그 기간에 경찰서로 넘어간 비슷한 물건은 없습니다.</p>')}
       ${sec('🚉', '근처 역에 맡겨졌을 수 있어요', st.length, st.length
